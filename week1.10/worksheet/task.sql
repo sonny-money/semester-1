@@ -14,7 +14,7 @@ HAVING COUNT(t.trip_id) > 10
 ORDER BY total_trips DESC, m.last_name ASC;
 
 -- W3
-SELECT m.last_name, t.trip_id, s.name, t.duration_mins
+SELECT t.trip_id, m.last_name, s.name, t.duration_mins
 FROM members m 
 LEFT JOIN trips t ON m.member_id = t.member_id
 LEFT JOIN stations s ON t.start_station = s.station_id
@@ -31,7 +31,7 @@ HAVING COUNT(t.trip_id) > 5
 ORDER BY total_trips DESC, s.name ASC;
 
 -- W5
-SELECT m.last_name, ROUND(SUM(t.cost)) AS total_cost
+SELECT m.last_name, ROUND(SUM(t.cost),2) AS total_cost
 FROM members m
 LEFT JOIN trips t ON m.member_id = t.member_id
 LEFT JOIN bikes b ON t.bike_id = b.bike_id
